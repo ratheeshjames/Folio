@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="80dp"
+    android:height="80dp"
+    android:viewportWidth="80"
+    android:viewportHeight="80">
+
+    <!-- Soft ambient disc -->
+    <path
+        android:fillColor="#FF2B5B84"
+        android:fillAlpha="0.08"
+        android:pathData="M40,40m-32,0a32,32 0,1 1,64 0a32,32 0,1 1,-64 0" />
+
+    <!-- Soft rounded card -->
+    <path
+        android:fillColor="#FF2B5B84"
+        android:fillAlpha="0.14"
+        android:pathData="M24,18 L56,18 Q62,18 62,24 L62,56 Q62,62 56,62 L24,62 Q18,62 18,56 L18,24 Q18,18 24,18 Z"
+        android:strokeAlpha="0.38"
+        android:strokeColor="#FF2B5B84"
+        android:strokeWidth="1.5" />
+
+    <!-- Ruled lines inside card -->
+    <path
+        android:fillColor="#00000000"
+        android:pathData="M27,44 L53,44"
+        android:strokeAlpha="0.32"
+        android:strokeColor="#FF2B5B84"
+        android:strokeLineCap="round"
+        android:strokeWidth="1.8" />
+    <path
+        android:fillColor="#00000000"
+        android:pathData="M27,52 L45,52"
+        android:strokeAlpha="0.24"
+        android:strokeColor="#FF2B5B84"
+        android:strokeLineCap="round"
+        android:strokeWidth="1.8" />
+
+    <!-- Translucent ribbon bookmark -->
+    <path
+        android:fillColor="#FF2B5B84"
+        android:fillAlpha="0.72"
+        android:pathData="M34,14 L48,14 Q50,14 50,16 L50,38 L42,32 L34,38 L34,16 Q34,14 34,14 Z" />
+</vector>

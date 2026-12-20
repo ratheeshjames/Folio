@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="80dp"
+    android:height="80dp"
+    android:viewportWidth="80"
+    android:viewportHeight="80">
+
+    <!-- Clean horizontal document lines -->
+    <path
+        android:fillColor="#00000000"
+        android:pathData="M18,26 L56,26"
+        android:strokeAlpha="0.28"
+        android:strokeColor="#FF4B5563"
+        android:strokeLineCap="round"
+        android:strokeWidth="2.4" />
+    <path
+        android:fillColor="#00000000"
+        android:pathData="M18,38 L42,38"
+        android:strokeAlpha="0.22"
+        android:strokeColor="#FF4B5563"
+        android:strokeLineCap="round"
+        android:strokeWidth="2.4" />
+    <path
+        android:fillColor="#00000000"
+        android:pathData="M18,50 L36,50"
+        android:strokeAlpha="0.18"
+        android:strokeColor="#FF4B5563"
+        android:strokeLineCap="round"
+        android:strokeWidth="2.4" />
+
+    <!-- Minimalist geometric magnifier with soft translucent glass lens -->
+    <path
+        android:fillColor="#FF2B5B84"
+        android:fillAlpha="0.16"
+        android:pathData="M48,44m-13,0a13,13 0,1 1,26 0a13,13 0,1 1,-26 0"
+        android:strokeColor="#FF2B5B84"
+        android:strokeWidth="2.6" />
+
+    <!-- Handle -->
+    <path
+        android:fillColor="#00000000"
+        android:pathData="M57.5,53.5 L66,62"
+        android:strokeColor="#FF2B5B84"
+        android:strokeLineCap="round"
+        android:strokeWidth="3.2" />
+</vector>

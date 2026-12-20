@@ -1,0 +1,64 @@
+name: Bug Report
+description: Report a reproducible crash, parsing issue, or rendering defect in Folio.
+title: "[Bug]: "
+labels: ["bug", "triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you for reporting an issue. Please do **not** upload private documents or sensitive notes — use a minimal synthetic `.tex` snippet instead.
+
+  - type: input
+    id: app_version
+    attributes:
+      label: Folio Version
+      description: Found in Study Profile or the release tag.
+      placeholder: "2.0.0"
+    validations:
+      required: true
+
+  - type: input
+    id: device_info
+    attributes:
+      label: Device & Android Version
+      placeholder: "Phone / Tablet, Android 16 (API 36)"
+    validations:
+      required: true
+
+  - type: textarea
+    id: description
+    attributes:
+      label: What happened?
+      description: Describe the defect clearly, including expected vs. actual behavior.
+    validations:
+      required: true
+
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to Reproduce
+      placeholder: |
+        1. Import a document containing ...
+        2. Switch reading theme to ...
+        3. Observe ...
+    validations:
+      required: true
+
+  - type: textarea
+    id: snippet
+    attributes:
+      label: Minimal Synthetic LaTeX Snippet (Optional)
+      render: latex
+      placeholder: |
+        \section{Example}
+        $E = mc^2$
+
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Pre-submission Checks
+      options:
+        - label: I confirmed this report contains no private documents or credentials.
+          required: true
+        - label: I searched existing issues to avoid duplicates.
+          required: false

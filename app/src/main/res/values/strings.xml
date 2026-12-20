@@ -1,0 +1,93 @@
+<resources>
+    <string name="app_name">Folio</string>
+
+    <!-- Search bar -->
+    <string name="search_vault_placeholder">Search vault &amp; tags</string>
+    <string name="search_open_drawer_desc">Open navigation drawer</string>
+    <string name="search_back_desc">Close search</string>
+    <string name="search_clear_desc">Clear search query</string>
+    <string name="search_profile_desc">Local study profile</string>
+    <string name="search_quick_tags_label">Quick tags</string>
+    <string name="search_no_query_hint">Type a title, theorem, or #tag to filter locally.</string>
+
+    <!-- Drawer -->
+    <string name="drawer_wordmark">Folio</string>
+    <string name="drawer_offline_badge">Offline • Local Vault</string>
+    <string name="drawer_section_filters">Library</string>
+    <string name="drawer_section_folders">Subject Folders</string>
+    <string name="drawer_section_tags">Tags</string>
+    <string name="drawer_section_utilities">Vault Tools</string>
+    <string name="drawer_filter_all">All Documents</string>
+    <string name="drawer_filter_favorites">Favorites</string>
+    <string name="drawer_filter_unread">Unread</string>
+    <string name="drawer_filter_in_progress">In Progress</string>
+    <string name="drawer_filter_recent">Recently Opened</string>
+    <string name="drawer_new_folder">+ New Folder</string>
+    <string name="drawer_util_backup">Backup &amp; Restore</string>
+    <string name="drawer_util_preferences">Reading Preferences</string>
+    <string name="drawer_util_privacy">Offline Privacy</string>
+
+    <!-- Bottom navigation -->
+    <string name="nav_vault">Vault</string>
+    <string name="nav_reading">Reading</string>
+    <string name="nav_favorites">Favorites</string>
+    <string name="nav_notes">Notes</string>
+
+    <!-- Speed dial -->
+    <string name="fab_expand_desc">Open quick actions</string>
+    <string name="fab_collapse_desc">Close quick actions</string>
+    <string name="fab_import_archive">Import .tex / .zip</string>
+    <string name="fab_quick_paste">Quick Paste</string>
+    <string name="fab_new_folder">New Folder</string>
+
+    <!-- Vault -->
+    <string name="vault_unfiled">Unfiled</string>
+    <string name="vault_more_actions_desc">Document options</string>
+    <string name="vault_action_favorite">Toggle Favorite</string>
+    <string name="vault_action_move">Move to Folder</string>
+    <string name="vault_action_edit">Edit Source</string>
+    <string name="vault_action_export">Export</string>
+    <string name="vault_action_delete">Delete</string>
+    <string name="vault_empty_title">Your vault is quiet</string>
+    <string name="vault_empty_body">Import a .tex or .zip archive, or quick-paste LaTeX notes to start reading offline.</string>
+    <string name="vault_empty_import">Import File</string>
+    <string name="vault_empty_paste">Quick Paste</string>
+    <string name="vault_sort_updated">Updated</string>
+    <string name="vault_sort_title">Title A–Z</string>
+    <string name="vault_sort_progress">Progress</string>
+    <string name="vault_sort_opened">Last Opened</string>
+    <string name="vault_clear_filter">Clear</string>
+    <string name="vault_filter_chip_all">All</string>
+    <string name="vault_filter_chip_favorites">Favorites</string>
+    <string name="vault_filter_chip_unread">Unread</string>
+    <string name="vault_filter_chip_in_progress">In Progress</string>
+    <string name="vault_filter_chip_recent">Recent</string>
+
+    <!-- Reader -->
+    <string name="reader_back_desc">Return to vault</string>
+    <string name="reader_formula_only">Formulas</string>
+    <string name="reader_search_desc">Search inside document</string>
+    <string name="reader_typography_label">Aa</string>
+    <string name="reader_typography_desc">Reading typography</string>
+    <string name="reader_outline_desc">Outline and annotations</string>
+    <string name="reader_edit_desc">Edit source</string>
+    <string name="reader_return_jump">Return to prior position</string>
+    <string name="reader_search_placeholder">Find in document…</string>
+    <string name="reader_search_raw_tex">Raw TeX</string>
+    <string name="reader_search_prev_desc">Previous match</string>
+    <string name="reader_search_next_desc">Next match</string>
+    <string name="reader_search_close_desc">Close search strip</string>
+    <string name="reader_ruler_handle_desc">Drag reading guide</string>
+
+    <!-- Editor -->
+    <string name="editor_back_desc">Cancel and return</string>
+    <string name="editor_title_placeholder">Document title</string>
+    <string name="editor_folder_unfiled">Unfiled</string>
+    <string name="editor_save">Save</string>
+    <string name="editor_source_placeholder">\\documentclass{article}\n\\begin{document}\n  Paste or write LaTeX here…\n\\end{document}</string>
+    <string name="editor_diagnostics_title">Diagnostics</string>
+    <string name="editor_diagnostics_clean">No issues detected</string>
+    <string name="editor_diagnostics_toggle_desc">Toggle diagnostics panel</string>
+    <string name="placeholder_quick_paste">Quick Paste LaTeX</string>
+    <string name="placeholder_back_desc">Navigate back</string>
+</resources>

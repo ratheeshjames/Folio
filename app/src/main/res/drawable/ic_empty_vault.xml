@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="96dp"
+    android:height="96dp"
+    android:viewportWidth="96"
+    android:viewportHeight="96">
+
+    <!-- Soft ambient circle backdrop -->
+    <path
+        android:fillColor="#FF2B5B84"
+        android:fillAlpha="0.08"
+        android:pathData="M48,48m-38,0a38,38 0,1 1,76 0a38,38 0,1 1,-76 0" />
+
+    <!-- Rear stacked folio -->
+    <path
+        android:fillColor="#FF2B5B84"
+        android:fillAlpha="0.14"
+        android:pathData="M29,22 L57,22 Q64,22 64,29 L64,65 Q64,72 57,72 L29,72 Q22,72 22,65 L22,29 Q22,22 29,22 Z" />
+
+    <!-- Middle folio slightly offset -->
+    <path
+        android:fillColor="#FF2B5B84"
+        android:fillAlpha="0.20"
+        android:pathData="M34,26 L62,26 Q69,26 69,33 L69,69 Q69,76 62,76 L34,76 Q27,76 27,69 L27,33 Q27,26 34,26 Z" />
+
+    <!-- Front crisp blank folio card -->
+    <path
+        android:fillColor="#FFFFFFFF"
+        android:fillAlpha="0.86"
+        android:pathData="M39,30 L67,30 Q74,30 74,37 L74,73 Q74,80 67,80 L39,80 Q32,80 32,73 L32,37 Q32,30 39,30 Z"
+        android:strokeColor="#FF2B5B84"
+        android:strokeAlpha="0.45"
+        android:strokeWidth="1.5" />
+
+    <!-- Subtle hairline text hints -->
+    <path
+        android:fillColor="#00000000"
+        android:pathData="M41,45 L61,45"
+        android:strokeAlpha="0.35"
+        android:strokeColor="#FF2B5B84"
+        android:strokeLineCap="round"
+        android:strokeWidth="2.0" />
+    <path
+        android:fillColor="#00000000"
+        android:pathData="M41,53 L65,53"
+        android:strokeAlpha="0.24"
+        android:strokeColor="#FF2B5B84"
+        android:strokeLineCap="round"
+        android:strokeWidth="2.0" />
+    <path
+        android:fillColor="#00000000"
+        android:pathData="M41,61 L55,61"
+        android:strokeAlpha="0.24"
+        android:strokeColor="#FF2B5B84"
+        android:strokeLineCap="round"
+        android:strokeWidth="2.0" />
+
+    <!-- Subtle accent dot -->
+    <path
+        android:fillColor="#FF2B5B84"
+        android:pathData="M62,67m-4,0a4,4 0,1 1,8 0a4,4 0,1 1,-8 0" />
+</vector>

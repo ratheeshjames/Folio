@@ -1,0 +1,6 @@
+{
+  "name": "Folio",
+  "description": "Offline-first native Android LaTeX document reader and personal study vault.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

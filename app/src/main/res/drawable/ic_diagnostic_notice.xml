@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+
+    <!-- Soft translucent pulse halo -->
+    <path
+        android:fillColor="#FF5E7368"
+        android:fillAlpha="0.16"
+        android:pathData="M12,12m-10,0a10,10 0,1 1,20 0a10,10 0,1 1,-20 0" />
+
+    <!-- Rounded warning badge circle -->
+    <path
+        android:fillColor="#FF5E7368"
+        android:fillAlpha="0.22"
+        android:pathData="M12,12m-7.5,0a7.5,7.5 0,1 1,15 0a7.5,7.5 0,1 1,-15 0"
+        android:strokeColor="#FF5E7368"
+        android:strokeWidth="1.5" />
+
+    <!-- Clean exclamation stem & dot -->
+    <path
+        android:fillColor="#00000000"
+        android:pathData="M12,8.1 L12,12.8"
+        android:strokeColor="#FF5E7368"
+        android:strokeLineCap="round"
+        android:strokeWidth="1.9" />
+    <path
+        android:fillColor="#FF5E7368"
+        android:pathData="M12,15.8m-1.05,0a1.05,1.05 0,1 1,2.1 0a1.05,1.05 0,1 1,-2.1 0" />
+</vector>

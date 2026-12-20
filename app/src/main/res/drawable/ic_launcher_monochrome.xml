@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+
+    <!-- Clean single-color silhouette for themed monochrome launcher icons -->
+    <group
+        android:pivotX="54"
+        android:pivotY="54"
+        android:rotation="-14"
+        android:translateX="-3.5"
+        android:translateY="-1.5">
+        <path
+            android:fillColor="#00000000"
+            android:pathData="M42,27 L66,27 Q76,27 76,37 L76,71 Q76,81 66,81 L42,81 Q32,81 32,71 L32,37 Q32,27 42,27 Z"
+            android:strokeColor="#FF000000"
+            android:strokeWidth="2.8" />
+    </group>
+
+    <group
+        android:translateX="2.5"
+        android:translateY="1.5">
+        <path
+            android:fillColor="#FF000000"
+            android:fillType="evenOdd"
+            android:pathData="M42,26 L66,26 Q76,26 76,36 L76,72 Q76,82 66,82 L42,82 Q32,82 32,72 L32,36 Q32,26 42,26 Z M42,30 Q36,30 36,36 L36,72 Q36,78 42,78 L66,78 Q72,78 72,72 L72,36 Q72,30 66,30 Z" />
+
+        <path
+            android:fillColor="#00000000"
+            android:pathData="M42,62 C47,62 49,54 54,48 C58,43 61,44 65,44"
+            android:strokeColor="#FF000000"
+            android:strokeLineCap="round"
+            android:strokeLineJoin="round"
+            android:strokeWidth="4.2" />
+
+        <path
+            android:fillColor="#00000000"
+            android:pathData="M46,56 C50,51 54,60 61,52"
+            android:strokeColor="#FF000000"
+            android:strokeLineCap="round"
+            android:strokeWidth="2.4" />
+    </group>
+</vector>

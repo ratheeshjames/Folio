@@ -1,0 +1,253 @@
+name: Release
+
+# UPGRADE COMPATIBILITY WARNING:
+# If persistent signing secrets (ANDROID_KEYSTORE_BASE64, ANDROID_KEYSTORE_PASSWORD,
+# ANDROID_KEY_ALIAS, ANDROID_KEY_PASSWORD) are NOT configured, this workflow generates
+# a fresh ephemeral PKCS12 keystore so the release APK can still compile and publish.
+# APKs signed with an ephemeral keystore CANNOT upgrade over an earlier installed build
+# on Android without uninstalling first — users must export a .zip vault backup beforehand.
+
+on:
+  push:
+    tags:
+      - "v*"
+  workflow_dispatch:
+    inputs:
+      version_tag:
+        description: "Release tag to publish (e.g., v2.0.0 or v2.1.0-beta.1)"
+        required: true
+        type: string
+      prerelease:
+        description: "Mark this GitHub Release as a prerelease"
+        required: false
+        default: false
+        type: boolean
+
+permissions:
+  contents: write
+
+concurrency:
+  group: release-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  release:
+    name: Build & Publish Signed APKs
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+
+      - name: Resolve release tag, version, and prerelease flag
+        id: meta
+        shell: bash
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          INPUT_TAG: ${{ github.event.inputs.version_tag }}
+          INPUT_PRERELEASE: ${{ github.event.inputs.prerelease }}
+          REF_NAME: ${{ github.ref_name }}
+        run: |
+          set -euo pipefail
+
+          if [[ "${EVENT_NAME}" == "workflow_dispatch" ]]; then
+            TAG_NAME="${INPUT_TAG}"
+          else
+            TAG_NAME="${REF_NAME}"
+          fi
+
+          if [[ -z "${TAG_NAME}" ]]; then
+            echo "::error::Could not resolve release tag name."
+            exit 1
+          fi
+
+          if [[ "${TAG_NAME}" != v* ]]; then
+            TAG_NAME="v${TAG_NAME}"
+          fi
+
+          VERSION_NAME="${TAG_NAME#v}"
+          BASE_VERSION="${VERSION_NAME%%-*}"
+          IFS='.' read -r MAJOR MINOR PATCH <<< "${BASE_VERSION}"
+          MAJOR="${MAJOR:-0}"
+          MINOR="${MINOR:-0}"
+          PATCH="${PATCH:-0}"
+
+          # Derive deterministic numeric versionCode from semver (fallback to run number)
+          if [[ "${MAJOR}" =~ ^[0-9]+$ && "${MINOR}" =~ ^[0-9]+$ && "${PATCH}" =~ ^[0-9]+$ ]]; then
+            VERSION_CODE=$(( MAJOR * 10000 + MINOR * 100 + PATCH ))
+          else
+            VERSION_CODE="${GITHUB_RUN_NUMBER}"
+          fi
+
+          if [[ "${VERSION_CODE}" -lt 1 ]]; then
+            VERSION_CODE=1
+          fi
+
+          IS_PRERELEASE="false"
+          if [[ "${INPUT_PRERELEASE:-false}" == "true" ]]; then
+            IS_PRERELEASE="true"
+          elif [[ "${TAG_NAME}" == *"-alpha"* || "${TAG_NAME}" == *"-beta"* || "${TAG_NAME}" == *"-rc"* ]]; then
+            IS_PRERELEASE="true"
+          fi
+
+          {
+            echo "tag_name=${TAG_NAME}"
+            echo "version_name=${VERSION_NAME}"
+            echo "version_code=${VERSION_CODE}"
+            echo "prerelease=${IS_PRERELEASE}"
+          } >> "${GITHUB_OUTPUT}"
+
+          {
+            echo "RELEASE_TAG=${TAG_NAME}"
+            echo "VERSION_NAME=${VERSION_NAME}"
+            echo "VERSION_CODE=${VERSION_CODE}"
+          } >> "${GITHUB_ENV}"
+
+          echo "Resolved tag=${TAG_NAME}, versionName=${VERSION_NAME}, versionCode=${VERSION_CODE}, prerelease=${IS_PRERELEASE}"
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - name: Set up Android SDK (API 37.0)
+        uses: android-actions/setup-android@v4
+        with:
+          packages: "platforms;android-37.0 build-tools;37.0.0"
+
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v6
+
+      - name: Prepare debug keystore
+        shell: bash
+        env:
+          DEBUG_KEYSTORE_BASE64: ${{ secrets.DEBUG_KEYSTORE_BASE64 }}
+        run: |
+          set -euo pipefail
+          mkdir -p "${HOME}/.android"
+          TARGET_ROOT_KEYSTORE="${GITHUB_WORKSPACE}/debug.keystore"
+          TARGET_HOME_KEYSTORE="${HOME}/.android/debug.keystore"
+
+          if [[ -n "${DEBUG_KEYSTORE_BASE64:-}" ]]; then
+            printf '%s' "${DEBUG_KEYSTORE_BASE64}" | base64 --decode > "${TARGET_HOME_KEYSTORE}"
+          elif [[ -f "${GITHUB_WORKSPACE}/debug.keystore.base64" ]]; then
+            base64 --decode < "${GITHUB_WORKSPACE}/debug.keystore.base64" > "${TARGET_HOME_KEYSTORE}"
+          else
+            rm -f "${TARGET_HOME_KEYSTORE}"
+            keytool -genkeypair \
+              -keystore "${TARGET_HOME_KEYSTORE}" \
+              -storetype PKCS12 \
+              -storepass android \
+              -keypass android \
+              -alias androiddebugkey \
+              -dname "CN=Android Debug,O=Android,C=US" \
+              -keyalg RSA \
+              -keysize 2048 \
+              -validity 10000
+          fi
+
+          cp "${TARGET_HOME_KEYSTORE}" "${TARGET_ROOT_KEYSTORE}"
+
+      - name: Configure release signing keystore
+        id: signing
+        shell: bash
+        env:
+          ANDROID_KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+          ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+        run: |
+          set -euo pipefail
+          KEYSTORE_PATH="${RUNNER_TEMP}/folio-release.jks"
+          rm -f "${KEYSTORE_PATH}"
+
+          if [[ -n "${ANDROID_KEYSTORE_BASE64:-}" && -n "${ANDROID_KEYSTORE_PASSWORD:-}" ]]; then
+            echo "Decoding persistent release keystore from repository secrets."
+            printf '%s' "${ANDROID_KEYSTORE_BASE64}" | base64 --decode > "${KEYSTORE_PATH}"
+            RESOLVED_STORE_PASSWORD="${ANDROID_KEYSTORE_PASSWORD}"
+            RESOLVED_KEY_PASSWORD="${ANDROID_KEY_PASSWORD:-${ANDROID_KEYSTORE_PASSWORD}}"
+            RESOLVED_KEY_ALIAS="${ANDROID_KEY_ALIAS:-upload}"
+            EPHEMERAL_SIGNING="false"
+          else
+            echo "::warning::Signing secrets missing; generating ephemeral PKCS12 keystore. APKs signed with this key cannot upgrade over an earlier installed build without uninstalling first — export a .zip vault backup beforehand."
+            RESOLVED_STORE_PASSWORD="$(openssl rand -hex 24)"
+            # PKCS12 requires matching store and key passwords to avoid padding failures.
+            RESOLVED_KEY_PASSWORD="${RESOLVED_STORE_PASSWORD}"
+            RESOLVED_KEY_ALIAS="upload"
+            EPHEMERAL_SIGNING="true"
+
+            keytool -genkeypair \
+              -keystore "${KEYSTORE_PATH}" \
+              -storetype PKCS12 \
+              -storepass "${RESOLVED_STORE_PASSWORD}" \
+              -keypass "${RESOLVED_KEY_PASSWORD}" \
+              -alias "${RESOLVED_KEY_ALIAS}" \
+              -dname "CN=Folio Release,O=Folio,C=US" \
+              -keyalg RSA \
+              -keysize 2048 \
+              -validity 3650
+          fi
+
+          {
+            echo "KEYSTORE_PATH=${KEYSTORE_PATH}"
+            echo "KEYSTORE_PASSWORD=${RESOLVED_STORE_PASSWORD}"
+            echo "STORE_PASSWORD=${RESOLVED_STORE_PASSWORD}"
+            echo "KEY_ALIAS=${RESOLVED_KEY_ALIAS}"
+            echo "KEY_PASSWORD=${RESOLVED_KEY_PASSWORD}"
+          } >> "${GITHUB_ENV}"
+
+          echo "ephemeral=${EPHEMERAL_SIGNING}" >> "${GITHUB_OUTPUT}"
+
+          {
+            echo "### Release Signing Summary"
+            if [[ "${EPHEMERAL_SIGNING}" == "true" ]]; then
+              echo "- **Keystore:** Ephemeral PKCS12 (no persistent signing secrets detected)"
+              echo "- **Upgrade Warning:** This APK **cannot** upgrade over a previously installed build on Android without uninstalling first. Export a \`.zip\` vault backup before installing."
+            else
+              echo "- **Keystore:** Persistent repository secret keystore"
+            fi
+            echo "- **Tag:** \`${RELEASE_TAG}\` (versionName \`${VERSION_NAME}\`, versionCode \`${VERSION_CODE}\`)"
+          } >> "${GITHUB_STEP_SUMMARY}"
+
+      - name: Make Gradle wrapper executable
+        run: chmod +x ./gradlew
+
+      - name: Run unit tests before release
+        run: ./gradlew testDebugUnitTest --stacktrace
+
+      - name: Assemble debug APK
+        run: ./gradlew :app:assembleDebug -PversionName="${VERSION_NAME}" -PversionCode="${VERSION_CODE}" --stacktrace
+
+      - name: Assemble signed release APK
+        run: ./gradlew :app:assembleRelease -PversionName="${VERSION_NAME}" -PversionCode="${VERSION_CODE}" --stacktrace
+
+      - name: Stage release artifacts
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p "${RUNNER_TEMP}/release-apks"
+          cp app/build/outputs/apk/debug/*.apk "${RUNNER_TEMP}/release-apks/folio-${VERSION_NAME}-debug.apk"
+          cp app/build/outputs/apk/release/*.apk "${RUNNER_TEMP}/release-apks/folio-${VERSION_NAME}-release.apk"
+          ls -lh "${RUNNER_TEMP}/release-apks"
+
+      - name: Upload debug and release APKs
+        uses: actions/upload-artifact@v6
+        with:
+          name: folio-${{ steps.meta.outputs.tag_name }}-apks
+          path: ${{ runner.temp }}/release-apks/*.apk
+          if-no-files-found: error
+          retention-days: 30
+
+      - name: Publish GitHub Release
+        uses: softprops/action-gh-release@v3
+        with:
+          tag_name: ${{ steps.meta.outputs.tag_name }}
+          name: Folio ${{ steps.meta.outputs.tag_name }}
+          prerelease: ${{ steps.meta.outputs.prerelease }}
+          generate_release_notes: true
+          files: ${{ runner.temp }}/release-apks/*.apk
+          body: |
+            Folio ${{ steps.meta.outputs.tag_name }} — strictly offline LaTeX reader and personal study vault.
+
+            > **Upgrade Note:** If this build was signed with an ephemeral CI keystore (without persistent signing secrets), Android will require uninstalling any previous build signed by a different key before installing. Always export a `.zip` vault backup first.

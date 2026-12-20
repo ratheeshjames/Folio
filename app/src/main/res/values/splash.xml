@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Theme.Folio.Splash" parent="Theme.SplashScreen">
+        <item name="windowSplashScreenBackground">#FAF9F6</item>
+        <item name="windowSplashScreenAnimatedIcon">@drawable/ic_splash_logo</item>
+        <item name="postSplashScreenTheme">@style/Theme.Folio</item>
+    </style>
+</resources>
