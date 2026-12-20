@@ -55,7 +55,7 @@ Folio is designed to stay completely air-gapped on your device:
 
 ### Prerequisites
 
-- JDK 17 (or JDK 21)
+- JDK 21 (required by Robolectric API 36 unit tests; app bytecode remains Java 17 compatible)
 - Android SDK with API 37 (`platforms;android-37.0`) and Build Tools `37.0.0` (`build-tools;37.0.0`)
 
 ### Build & Test Commands
